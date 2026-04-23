@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Therapy Game - ???</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="GRUPO NI DWIGHT">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="jumpscare-screen">
+    <img id="jumpscare-image" class="jumpscare-image" src="images/jumpscare.jpg" alt="Jumpscare">
+    <div id="jumpscare-overlay" class="jumpscare-overlay">
+        <p id="jumpscare-line" class="jumpscare-line">IT REMEMBERS YOU.</p>
+        <a class="back-btn" href="menu.html">Back to Menu</a>
+    </div>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const ending = params.get("ending");
+            const image = document.getElementById("jumpscare-image");
+            const line = document.getElementById("jumpscare-line");
+            const overlay = document.getElementById("jumpscare-overlay");
+
+            if (!image || !line || !overlay) {
+                return;
+            }
+
+            if (ending === "good") {
+                image.src = "images/corrupted-sir-kyle-mask.webp";
+                image.alt = "Good ending jumpscare";
+                image.classList.add("good-ending");
+                line.innerText = "YOU SURVIVED. IT DID NOT FORGET.";
+            } else {
+                image.src = "images/jumpscare.jpg";
+                image.alt = "Bad ending jumpscare";
+                image.classList.add("bad-ending");
+                line.innerText = "YOU KNOW WHAT YOU DID. LIVE WITH IT.";
+            }
+
+            setTimeout(function () {
+                overlay.classList.add("show");
+            }, 900);
+        })();
+    </script>
+</body>
+</html>

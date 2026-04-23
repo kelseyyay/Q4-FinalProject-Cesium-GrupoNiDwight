@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Therapy Game - Home</title>
+
+    <meta charset="UTF-8">
+    <meta name="author" content="GRUPO NI DWIGHT">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+</head>
+
+<body class="homepage">
+    <div class="home-noise"></div>
+    <div class="home-glow"></div>
+    <main class="home-main">
+    <form name="therapist-form" action="game.html" class="therapist-form" onreset="deleteUsername()">
+        <section class="group">
+            <p class="home-whisper">you can still turn back</p>
+            <h1 class="home-title">Patient Intake</h1>
+            <p class="home-warning">enter if you still want to know what happened here</p>
+            <p id="home-greeting" class="home-greeting"></p>
+            <label for="username" class="username-enter">What is your name Doctor? </label>
+            <br><br>
+            <input type="text" name="username" id="username" required pattern="[A-Za-z0-9_]+$"
+                title="Name can only contain letters, numbers, and underscores" class="input">
+            <br><br>
+
+            <button type="button" onclick="saveData()">Remember Me</button>
+          
+
+
+            <br><br>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </section>
+    </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

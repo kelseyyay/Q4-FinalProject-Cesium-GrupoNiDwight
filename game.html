@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Therapy Game - Game</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="GRUPO NI DWIGHT">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="game" onload = "processData()" class ="game-screen">
+    <div id = "fade-screen"></div>
+    <h2 id="greetings"></h2>
+    
+
+    <img id="char-img" src="images/sirkyle-neutral-not-talking.webp" alt="Sir Kyle">
+    <div id="score">Score: 0</div>
+    <button id="exit-btn" onclick="exitToMenu(event)">Exit</button>
+    <div id="dialogue"></div>
+    <div id="choice-1">
+        <button id="good-btn" onclick="good(event)"></button>
+        <button id="bad-btn" onclick="bad(event)"></button>
+        <button id="third-btn" onclick="third(event)"></button>
+    </div>
+    <button id="next-client-btn" onclick="nextClient(event)">Next</button>
+
+    <div id="end-screen">
+        <div id="end-content">
+            <h2 id="end-score"></h2>
+            <p id="end-message"></p>
+            <button id="day-2-btn" onclick="startDay2Scene(event)">Continue to Day 2</button>
+            <button id="play-again-btn" onclick="restartGame(event)">Play Again</button>
+        </div>
+    </div>
+
+    <div id="scene-screen">
+        <div id="scene-content">
+            <h2 id="scene-title"></h2>
+            <p id="scene-text"></p>
+            <button id="scene-next-btn" onclick="advanceScene(event)">Next</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
